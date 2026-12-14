@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-UY" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>drop. | Mi buzón</title>
+  <script>
+    try {
+      const t = localStorage.getItem('drop.theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <span class="brand">drop.</span>
+      <div class="topbar-right">
+        <span id="connection" class="tag">Conectando…</span>
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Cambiar a modo claro" title="Cambiar a modo claro"></button>
+      </div>
+    </header>
+    <section class="intro">
+      <h1>Mi buzón</h1>
+    </section>
+    <div class="dashboard">
+      <div class="col-primary">
+        <section class="panel hero" aria-live="polite">
+          <svg viewBox="0 0 240 155" role="img" aria-label="Ilustración del buzón">
+            <ellipse class="svg-shadow" cx="125" cy="142" rx="86" ry="8" fill="#bdbdbd" />
+            <path d="M56 36 L88 15 H199 L168 36Z" fill="#c7c7c7" />
+            <path d="M168 36 L199 15 V111 L168 135Z" fill="#4d4d4d" />
+            <rect x="56" y="36" width="112" height="99" rx="3" fill="#8a8a8a" />
+            <rect x="85" y="44" width="54" height="12" rx="2" fill="#1f1f1f" /><text id="svgState" x="112" y="52.5"
+              fill="#f5f5f5" font-size="7.5" font-weight="700" text-anchor="middle"
+              font-family="system-ui, sans-serif">drop.</text>
+            <rect x="65" y="64" width="94" height="63" fill="#2b2b2b" />
+            <g>
+              <rect x="66" y="64" width="92" height="63" rx="2" fill="#b3b3b3" />
+              <rect x="145" y="86" width="5" height="21" rx="2" fill="#3d3d3d" />
+            </g>
+          </svg>
+          <h2 id="status">Estado desconocido</h2>
+          <p id="hint"></p>
+          <div id="delivery" class="delivery" hidden role="status">Entrega confirmada. Ya podés bloquear el buzón.</div>
+        </section>
+        <div class="actions">
+          <button id="unlock" disabled type="button">Desbloquear</button>
+          <button id="lock" disabled type="button" class="secondary">Bloquear</button>
+        </div>
+        <p class="note">Antes de bloquear, asegurate de que la puerta esté cerrada. El buzón no comprueba su posición.
+        </p>
+        <p id="message" class="error" role="status"></p>
+      </div>
+      <div class="col-secondary">
+        <section class="panel history-panel">
+          <h3>Actividad reciente</h3>
+          <ul id="history" class="history"></ul>
+          <nav id="historyPager" class="pager" aria-label="Paginación del historial" hidden>
+            <button id="prevPage" type="button" class="secondary pager-btn">Anterior</button>
+            <span id="pageInfo" class="pager-info"></span>
+            <button id="nextPage" type="button" class="secondary pager-btn">Siguiente</button>
+          </nav>
+        </section>
+      </div>
+    </div>
+    <footer>drop.</footer>
+  </main>
+  <dialog id="confirmModal" class="modal" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <div class="modal-card">
+      <h3 id="confirmTitle">Confirmar bloqueo</h3>
+      <p id="confirmDesc">¿Confirmás que la puerta está cerrada? El buzón no tiene forma de comprobarlo.</p>
+      <div class="modal-actions">
+        <button id="confirmCancel" type="button" class="secondary">Cancelar</button>
+        <button id="confirmOk" type="button">Bloquear</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+
+</html>
