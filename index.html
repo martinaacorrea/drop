@@ -10,7 +10,7 @@
     try {
       const t = localStorage.getItem('drop.theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    } catch {}
+    } catch { }
   </script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -25,7 +25,8 @@
       </span>
       <div class="topbar-right">
         <span id="connection" class="tag">Conectando…</span>
-        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Cambiar a modo claro" title="Cambiar a modo claro"></button>
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Cambiar a modo claro"
+          title="Cambiar a modo claro"></button>
       </div>
     </header>
     <section class="intro">
@@ -62,7 +63,15 @@
       </div>
       <div class="col-secondary">
         <section class="panel history-panel">
-          <h3>Actividad reciente</h3>
+          <div class="history-head">
+            <h3>Actividad reciente</h3>
+            <div id="historyFilter" class="filter-bar" role="group" aria-label="Filtrar actividad por fecha">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-btn" data-filter="today" aria-pressed="false">Hoy</button>
+              <button type="button" class="filter-btn" data-filter="week" aria-pressed="false">Esta semana</button>
+              <button type="button" class="filter-btn" data-filter="month" aria-pressed="false">Este mes</button>
+            </div>
+          </div>
           <ul id="history" class="history"></ul>
           <nav id="historyPager" class="pager" aria-label="Paginación del historial" hidden>
             <button id="prevPage" type="button" class="secondary pager-btn">Anterior</button>

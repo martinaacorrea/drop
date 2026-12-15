@@ -353,6 +353,41 @@ button:disabled {
 }
 
 /* Activity history — stacked on narrowest mobile, inline from 380px */
+.history-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.history-head h3 {
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button.filter-btn {
+  width: auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+button.filter-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
 .history {
   list-style: none;
   padding: 0;
@@ -583,6 +618,17 @@ summary:focus-visible {
   button.theme-toggle:hover:not(:disabled) {
     background: var(--secondary-hover);
     border-color: var(--secondary-hover-border);
+  }
+
+  button.filter-btn:not(.is-active):hover {
+    background: var(--secondary-hover);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  button.filter-btn.is-active:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 
   summary:hover {
