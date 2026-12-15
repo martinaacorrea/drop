@@ -72,11 +72,13 @@ function render() {
   if (!pending && $('message').textContent === 'Esperando datos del buzón…' && connected) $('message').textContent = '';
   const known = connected && typeof state.locked === 'boolean';
   const locked = known && state.locked;
+  const requested = known && locked && state.accessRequested === true;
   const confirmed = known && !locked && state.deliveryConfirmed === true;
+  $('accessRequest').hidden = !requested;
   $('delivery').hidden = !confirmed;
   $('connection').textContent = connecting ? 'Conectando…' : !cloud ? 'Sin conexión' : connected ? 'En línea' : 'Sin conexión reciente';
   $('status').textContent = !known ? 'Estado desconocido' : locked ? 'Buzón bloqueado' : 'Buzón desbloqueado';
-  $('hint').textContent = connecting ? 'Conectando al buzón…' : !cloud ? 'No se pudo conectar al buzón.' : !connected ? 'Esperando datos recientes del buzón.' : !known ? 'Elegí una acción para establecer el estado del pestillo.' : locked ? 'La orden de bloqueo fue procesada.' : confirmed ? 'El repartidor confirmó manualmente la entrega.' : 'Esperando confirmación del repartidor.';
+  $('hint').textContent = connecting ? 'Conectando al buzón…' : !cloud ? 'No se pudo conectar al buzón.' : !connected ? 'Esperando datos recientes del buzón.' : !known ? 'Elegí una acción para establecer el estado del pestillo.' : locked ? (requested ? 'El repartidor solicitó abrir el buzón.' : 'La orden de bloqueo fue procesada.') : confirmed ? 'El repartidor confirmó manualmente la entrega.' : 'Esperando confirmación del repartidor.';
   $('unlock').disabled = !connected || !!pending || (known && !locked);
   $('lock').disabled = !connected || !!pending || (known && locked);
   const visibleLogs = filteredLogs();
