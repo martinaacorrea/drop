@@ -105,10 +105,27 @@ header,
 }
 
 .brand {
-  font-size: clamp(1.85rem, 7vw, 2.25rem);
-  font-weight: 850;
-  letter-spacing: -0.08em;
+  display: inline-flex;
+  align-items: center;
   line-height: 1;
+}
+
+.brand-logo {
+  display: block;
+  height: clamp(32px, 9vw, 42px);
+  width: auto;
+}
+
+.brand-logo-light {
+  display: none;
+}
+
+[data-theme="light"] .brand-logo-dark {
+  display: none;
+}
+
+[data-theme="light"] .brand-logo-light {
+  display: block;
 }
 
 .topbar-right {
