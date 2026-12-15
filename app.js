@@ -15,6 +15,10 @@ const autoCredentials = {
 };
 const PAGE_SIZE = 10;
 const THEME_KEY = 'drop.theme';
+const EVENT_LABELS = {
+  'bloqueo manual': 'Buzón bloqueado',
+  'desbloqueo manual': 'Buzón desbloqueado'
+};
 const SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
 const MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const $ = id => document.getElementById(id);
@@ -94,7 +98,7 @@ function render() {
   }
   for (const item of visibleLogs.slice(start, start + PAGE_SIZE)) {
     const li = document.createElement('li'), span = document.createElement('span'), time = document.createElement('time');
-    span.textContent = item.event || 'Evento';
+    span.textContent = typeof item.event === 'string' ? (EVENT_LABELS[item.event.trim().toLowerCase()] || item.event) : 'Evento';
     time.textContent = typeof item.at === 'number' ? new Date(item.at).toLocaleString('es-UY', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Sin fecha';
     li.append(span, time); $('history').append(li);
   }
