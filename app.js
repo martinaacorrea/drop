@@ -45,7 +45,7 @@ function initTheme() {
     applyTheme(next);
   };
 }
-let state = {}, logs = [], pending = null, cloud = null, unsubs = [], connecting = false, page = 1, historyFilter = 'all';
+let state = {}, logs = [], pending = null, cloud = null, unsubs = [], connecting = false, page = 1, dateFilter = 'all', categoryFilter = 'all';
 let clockOffset = 0;
 const serverNow = () => Date.now() + clockOffset;
 const ONLINE_WINDOW_MS = 30000;
@@ -62,10 +62,21 @@ function filterCutoff(filter) {
   if (filter === 'month') return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
   return 0;
 }
+function eventCategory(event) {
+  const text = typeof event === 'string' ? event.trim().toLowerCase() : '';
+  if (text.includes('desbloque')) return 'unlock';
+  if (text.includes('bloque')) return 'lock';
+  if (text.includes('entrega') || text.includes('confirm')) return 'delivery';
+  if (text.includes('solicitud') || text.includes('acceso') || text.includes('esperando')) return 'request';
+  return 'other';
+}
 function filteredLogs() {
-  if (historyFilter === 'all') return logs;
-  const cutoff = filterCutoff(historyFilter);
-  return logs.filter(item => typeof item.at === 'number' && item.at >= cutoff);
+  const cutoff = dateFilter === 'all' ? 0 : filterCutoff(dateFilter);
+  return logs.filter(item => {
+    if (cutoff && (typeof item.at !== 'number' || item.at < cutoff)) return false;
+    if (categoryFilter !== 'all' && eventCategory(item.event) !== categoryFilter) return false;
+    return true;
+  });
 }
 function reset() {
   state = {}; logs = []; pending = null; page = 1;
@@ -93,7 +104,7 @@ function render() {
   $('history').replaceChildren();
   if (!visibleLogs.length) {
     const li = document.createElement('li');
-    li.textContent = logs.length ? 'No hay registros para este período.' : 'Todavía no hay registros.';
+    li.textContent = logs.length ? 'No hay registros para los filtros seleccionados.' : 'Todavía no hay registros.';
     $('history').append(li);
   }
   for (const item of visibleLogs.slice(start, start + PAGE_SIZE)) {
@@ -106,11 +117,6 @@ function render() {
   $('prevPage').disabled = page <= 1;
   $('nextPage').disabled = page >= totalPages;
   $('pageInfo').textContent = `Página ${page} de ${totalPages}`;
-  for (const btn of $('historyFilter').querySelectorAll('.filter-btn')) {
-    const active = btn.dataset.filter === historyFilter;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', String(active));
-  }
 }
 function confirmLock() {
   const modal = $('confirmModal');
@@ -147,10 +153,13 @@ $('unlock').onclick = () => change('unlock');
 $('lock').onclick = () => change('lock');
 $('prevPage').onclick = () => { if (page > 1) { page--; render(); } };
 $('nextPage').onclick = () => { const totalPages = Math.max(1, Math.ceil(filteredLogs().length / PAGE_SIZE)); if (page < totalPages) { page++; render(); } };
-$('historyFilter').onclick = e => {
-  const btn = e.target.closest('.filter-btn');
-  if (!btn || btn.dataset.filter === historyFilter) return;
-  historyFilter = btn.dataset.filter;
+$('dateFilter').onchange = e => {
+  dateFilter = e.target.value;
+  page = 1;
+  render();
+};
+$('categoryFilter').onchange = e => {
+  categoryFilter = e.target.value;
   page = 1;
   render();
 };

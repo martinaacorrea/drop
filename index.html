@@ -67,11 +67,26 @@
         <section class="panel history-panel">
           <div class="history-head">
             <h3>Actividad reciente</h3>
-            <div id="historyFilter" class="filter-bar" role="group" aria-label="Filtrar actividad por fecha">
-              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
-              <button type="button" class="filter-btn" data-filter="today" aria-pressed="false">Hoy</button>
-              <button type="button" class="filter-btn" data-filter="week" aria-pressed="false">Esta semana</button>
-              <button type="button" class="filter-btn" data-filter="month" aria-pressed="false">Este mes</button>
+            <div class="filter-controls">
+              <label class="filter-field">
+                <span>Fecha</span>
+                <select id="dateFilter">
+                  <option value="all">Todos</option>
+                  <option value="today">Hoy</option>
+                  <option value="week">Esta semana</option>
+                  <option value="month">Este mes</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Categoría</span>
+                <select id="categoryFilter">
+                  <option value="all">Todos</option>
+                  <option value="unlock">Desbloqueos</option>
+                  <option value="lock">Bloqueos</option>
+                  <option value="delivery">Confirmaciones</option>
+                  <option value="request">Solicitudes</option>
+                </select>
+              </label>
             </div>
           </div>
           <ul id="history" class="history"></ul>
