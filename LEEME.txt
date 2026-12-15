@@ -1,5 +1,0 @@
-DROP. — Firebase preconfigurado: drop-4f309
-
-Descomprimí el ZIP. En Terminal escribí cd seguido de un espacio, arrastrá la carpeta web y presioná Enter. Ejecutá python3 -m http.server 8000 y abrí http://localhost:8000.
-Ingresá el correo y contraseña del usuario autorizado y tocá Conectar. Authentication debe tener habilitado Correo/contraseña y las reglas deben permitir escribir buzon/command y leer buzon/status y buzon/logs. La ESP32 debe usar el mismo proyecto. No abras las reglas al público.
-La contraseña no se guarda en la aplicación. Para acceso remoto, publicá la web en hosting HTTPS.
